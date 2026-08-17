@@ -4,6 +4,9 @@
   "private": true,
   "description": "Valoric Bridge — The always-on design-to-code agent. Watches Penpot designs, detects drift, auto-opens PRs.",
   "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/stussysenik/valoric-bridge"
@@ -15,6 +18,7 @@
   "scripts": {
     "dev": "npm run dev --workspace=apps/web",
     "build": "npm run build --workspace=apps/web",
+    "check": "npm run check --workspace=apps/web",
     "preview": "npm run preview --workspace=apps/web",
     "release": "semantic-release",
     "prepare": "husky"

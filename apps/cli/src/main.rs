@@ -4,6 +4,8 @@ mod detect;
 mod generate;
 mod pr;
 mod store;
+mod plugins;
+mod scanners;
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
@@ -159,16 +161,26 @@ fn cmd_fix(report_path: &PathBuf, target: &str, output: &PathBuf) -> Result<()> 
     let json = std::fs::read_to_string(report_path)?;
     let report: ir::drift::DriftReport = serde_json::from_str(&json)?;
 
+    let registry = plugins::PluginRegistry::default();
+
     match target {
-        "css" => {
+        "css" | "tailwind" | "typescript" => {
             let files = generate::generate_css_fixes(&report, output)?;
             println!("{} Generated {} fix file(s)", "✓".green(), files.len());
             for f in &files {
                 println!("    {}", f.cyan());
             }
         }
-        _ => {
-            println!("{} Target '{}' not yet implemented. Use 'css'.", "⚠".yellow(), target);
+        plugin_name => {
+            if let Some(plugin) = registry.get(plugin_name) {
+                let files = plugin.generate_fix(&report, output)?;
+                println!("{} Generated {} fix file(s) via {} plugin", "✓".green(), files.len(), plugin.name());
+                for f in &files {
+                    println!("    {}", f.cyan());
+                }
+            } else {
+                println!("{} Unknown target '{}'. Available: {}", "✗".red(), target, registry.list().join(", "));
+            }
         }
     }
 
