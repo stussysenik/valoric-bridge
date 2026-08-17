@@ -2,7 +2,7 @@ use anyhow::Result;
 use std::fs;
 use std::path::Path;
 
-use crate::ir::drift::{DriftItem, Severity};
+use crate::ir::drift::{DriftItem, DriftReport, Severity};
 use crate::ir::token::TokenDocument;
 
 pub fn generate_css_fixes(report: &DriftReport, output_dir: &Path) -> Result<Vec<String>> {

@@ -72,11 +72,13 @@ impl CredentialStore {
     }
 
     fn encrypt(&self, plaintext: &[u8]) -> Result<Vec<u8>> {
-        let cipher = Aes256Gcm::new_from_slice(&self.key)?;
+        let cipher = Aes256Gcm::new_from_slice(&self.key)
+            .map_err(|e| anyhow::anyhow!("Cipher init failed: {}", e))?;
         let mut nonce_bytes = [0u8; 12];
         rand::thread_rng().fill(&mut nonce_bytes);
         let nonce = Nonce::from_slice(&nonce_bytes);
-        let ciphertext = cipher.encrypt(nonce, plaintext)?;
+        let ciphertext = cipher.encrypt(nonce, plaintext)
+            .map_err(|e| anyhow::anyhow!("Encryption failed: {}", e))?;
         let mut result = nonce_bytes.to_vec();
         result.extend_from_slice(&ciphertext);
         Ok(result)
@@ -87,9 +89,11 @@ impl CredentialStore {
             anyhow::bail!("Invalid credential file");
         }
         let (nonce_bytes, ciphertext) = data.split_at(12);
-        let cipher = Aes256Gcm::new_from_slice(&self.key)?;
+        let cipher = Aes256Gcm::new_from_slice(&self.key)
+            .map_err(|e| anyhow::anyhow!("Cipher init failed: {}", e))?;
         let nonce = Nonce::from_slice(nonce_bytes);
-        let plaintext = cipher.decrypt(nonce, ciphertext)?;
+        let plaintext = cipher.decrypt(nonce, ciphertext)
+            .map_err(|e| anyhow::anyhow!("Decryption failed: {}", e))?;
         Ok(plaintext)
     }
 }

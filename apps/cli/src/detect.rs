@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use colored::Colorize;
 use tree_sitter::{Parser, Query, QueryCursor};
 
@@ -66,7 +66,7 @@ fn scan_css(path: &Path, map: &mut CodebaseTokenMap) -> Result<()> {
 
     let mut parser = Parser::new();
     parser.set_language(&tree_sitter_css::language())?;
-    let tree = parser.parse(&content, None).context("Failed to parse CSS")?;
+    let tree = parser.parse(&content, None).with_context(|| "Failed to parse CSS")?;
 
     let query_str = r#"
         (declaration
