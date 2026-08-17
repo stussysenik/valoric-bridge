@@ -1,0 +1,2 @@
+# Verify build before push
+npm run build
