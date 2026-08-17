@@ -1,0 +1,2 @@
+# Typecheck before commit
+npm run check
