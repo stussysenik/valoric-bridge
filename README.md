@@ -1,49 +1,35 @@
-# Valoric Bridge
+# Valoric Zed Onlook Penpot
 
-> The always-on design-to-code agent. Watches Penpot designs, detects drift from your codebase, and auto-opens PRs with pixel-perfect fixes.
+Rust scanners read Penpot drift and open the pull request that fixes it.
 
-## Quick Start
+**Reviewed 2026-11-27** · 2026-08-17 → 2026-08-17 · 12 commits
+
+- **What it is** — Valoric Bridge: a Svelte product surface plus a Rust CLI for connect, scan, detect, generate, and PR.
+- **Focus** — Closes the gap between a design change and the code change it demands without a hand-written ticket.
+- **Learning outcome** — Point the CLI at Penpot, scan a codebase, generate fixes, and open the resulting PR.
+- **Innovation** — Tree-sitter scanners inspect CSS, Tailwind, and JS/TS before fix generation, so drift reports describe code rather than comparing screenshots.
+- **Build** — one-day build, 12 commits
+
+## Screenshots / evidence
+
+```text
+Usage: valoric <COMMAND>
+
+Commands:
+  scan     Scan codebase for design drift
+  fix      Generate fix files from drift report
+```
+
+## Run
 
 ```bash
-# Install the CLI
-curl -fsSL install.valoric.dev | sh
-
-# Connect to Penpot
+npm run dev
+cd apps/cli && cargo run -- --help
 valoric connect https://penpot.example.com --token <your-token>
-
-# Scan for drift
 valoric scan --project <id> --codebase ./src
-
-# Auto-fix and open PR
 valoric pr --report drift.json --repo org/repo
 ```
 
-## Architecture
+## Details
 
-```
-apps/web/     → Svelte product surface (landing + dashboard)
-apps/cli/     → Rust CLI engine (connect, scan, detect, generate, PR)
-openspec/     → Specs and change tracking
-```
-
-## Development
-
-```bash
-# Web app
-npm run dev
-
-# CLI (Rust)
-cd apps/cli && cargo run -- --help
-```
-
-## Pricing
-
-| Tier | Price | Scope |
-|------|-------|-------|
-| Starter | $49/mo | 1 project, weekly scans |
-| Team | $149/mo | 3 projects, daily scans, auto-PR |
-| Studio | $499/mo | Unlimited, real-time webhooks |
-
-## License
-
-MIT
+- Pricing tiers: Starter $49/mo, Team $149/mo, Studio $499/mo.
