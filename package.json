@@ -1,6 +1,6 @@
 {
   "name": "valoric-bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Valoric Bridge — The always-on design-to-code agent. Watches Penpot designs, detects drift, auto-opens PRs.",
   "license": "MIT",
